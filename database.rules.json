@@ -1,0 +1,31 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "products": {
+      ".read": true,
+      ".write": true,
+      ".validate": "newData.hasChildren()"
+    },
+
+    "recommendations": {
+      ".read": true,
+      ".write": true,
+      "$id": {
+        ".read": true,
+        ".write": true,
+        ".validate": "newData.hasChildren(['id']) && newData.child('id').isNumber()"
+      }
+    },
+
+    "users": {
+      ".read": true,
+      "$username": {
+        ".read": true,
+        ".write": true,
+        ".validate": "newData.hasChildren(['username', 'email', 'password']) && newData.child('username').isString() && newData.child('username').val().length > 0"
+      }
+    }
+  }
+}

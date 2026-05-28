@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PAGINA WEB PARA REVENDEDORES – Guate Xiter</title>
+  <meta name="description" content="Plataforma premium para revendedores de Guate Xiter. Gestiona tu saldo, descargas y licencias en el sistema SaaS.">
+  <!-- Google Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="https://file.vahalla.cc/88e302f9.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ============================================= -->
+  <!-- SPLASH / INTRO SCREEN (solo primera vez)      -->
+  <!-- ============================================= -->
+  <div id="intro-screen">
+    <canvas id="intro-canvas"></canvas>
+    <div class="intro-content">
+      <div class="intro-logo-ring">
+        <img src="https://file.vahalla.cc/88e302f9.png" alt="GUATE XITER" class="intro-logo">
+      </div>
+      <div class="intro-title-wrap">
+        <h1 class="intro-title glitch-text" data-text="GUATE XITER PRO">GUATE XITER PRO</h1>
+        <p class="intro-subtitle" id="intro-typing-text"></p>
+      </div>
+      <div class="intro-progress-wrap">
+        <div class="intro-progress-bar" id="intro-progress-bar"></div>
+        <div class="intro-progress-labels">
+          <span id="intro-progress-text">Iniciando sistema...</span>
+          <span id="intro-progress-percent">0%</span>
+        </div>
+      </div>
+      <div class="intro-badges">
+        <span class="intro-badge">⚡ ULTRA VELOZ</span>
+        <span class="intro-badge">🛡 ANTIDETECT</span>
+        <span class="intro-badge">💎 PREMIUM</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================= -->
+  <!-- TOAST NOTIFICATION CONTAINER                  -->
+  <!-- ============================================= -->
+  <div id="toast-container"></div>
+
+  <!-- ============================================= -->
+  <!-- TICKER DE ANUNCIOS                            -->
+  <!-- ============================================= -->
+  <div class="announcement-ticker" id="announcement-ticker">
+    <div class="ticker-inner">
+      <span class="ticker-label">🔴 EN VIVO</span>
+      <div class="ticker-track">
+        <div class="ticker-content">
+          🚀 Nueva actualización Bypass v3.2 disponible &nbsp;|&nbsp;
+          🔥 Oferta especial: Plan FULL con 20% de descuento este fin de semana &nbsp;|&nbsp;
+          💎 Usuario <strong>KingGT_05</strong> acaba de comprar Panel Pro &nbsp;|&nbsp;
+          ⚡ Servidor SaaS al 99.9% de uptime – Sin interrupciones &nbsp;|&nbsp;
+          🛡 Bypass actualizado contra último parche de Free Fire &nbsp;|&nbsp;
+          🎮 Más de 500 usuarios activos este mes &nbsp;|&nbsp;
+          💰 Recarga tu saldo y obtén licencias al instante &nbsp;|&nbsp;
+          📦 Nuevos emuladores disponibles en Centro de Descargas
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FONDO DE PARTÍCULAS 3D Y OVERLAY -->
+  <canvas id="particles"></canvas>
+  <div class="bg-overlay"></div>
+
+  <!-- NAVEGACIÓN PREMIUM FLOTANTE -->
+  <nav id="navbar" style="display: none;">
+    <div class="nav-brand">
+      <img id="nav-logo" class="logo-nav" src="https://file.vahalla.cc/66b93f29.png" alt="GUATE XITER">
+      <span class="nav-title">PAGINA WEB PARA REVENDEDORES</span>
+    </div>
+
+    <ul id="nav-list">
+      <li id="tab-profile" class="active" onclick="clickSound();show('profile')">📌 INF</li>
+      <li id="tab-vend" onclick="clickSound();show('vend')">🔥 STAF</li>
+      <li id="tab-desc" onclick="clickSound();show('desc')">📦 DESCARGAS</li>
+      <li id="tab-recharge" onclick="clickSound();show('recharge')">💳 RECARGAR SALDO</li>
+      <li id="tab-buy" onclick="clickSound();show('buy')">🛒 COMPRAR</li>
+    </ul>
+
+    <!-- Burger Menu -->
+    <button class="burger-btn" id="burger-btn" onclick="toggleMobileMenu()">☰</button>
+  </nav>
+
+  <!-- ============================================= -->
+  <!-- STAF (VENDEDORES)                             -->
+  <!-- ============================================= -->
+  <section id="vend" class="section">
+    <h2>🔥 Vendedores Autorizados (STAF)</h2>
+    <p style="color: var(--text-muted); margin-bottom: 25px;">Adquiere tus licencias y bypass con distribuidores oficiales de total confianza.</p>
+    <div class="grid">
+      <div class="card tilt-3d">
+        <div class="vendor-verified-badge">✅ VERIFICADO</div>
+        <img src="https://file.vahalla.cc/be77f985.png" alt="SAMU">
+        <h3>Vendedor Oficial</h3>
+        <h3 style="color: var(--primary); font-size: 1.4rem;">SAMU</h3>
+        <p>Soporte las 24 horas. Métodos de pago internacionales disponibles.</p>
+        <div class="vendor-rating">⭐⭐⭐⭐⭐ <span>(127 ventas)</span></div>
+        <a class="link whatsapp" href="https://wa.me/573117032509" target="_blank">📱 Contactar WhatsApp</a>
+      </div>
+
+      <div class="card tilt-3d">
+        <div class="vendor-verified-badge">✅ VERIFICADO</div>
+        <img src="https://file.vahalla.cc/8f0089d0.png" alt="SIKI">
+        <h3>Vendedor Oficial</h3>
+        <h3 style="color: var(--secondary); font-size: 1.4rem;">SIKI</h3>
+        <p>Entrega inmediata de llaves de activación para Bypass y Panel FF.</p>
+        <div class="vendor-rating">⭐⭐⭐⭐⭐ <span>(98 ventas)</span></div>
+        <a class="link whatsapp" href="https://wa.me/573182584483" target="_blank">📱 Contactar WhatsApp</a>
+      </div>
+
+      <div class="card tilt-3d">
+        <div class="vendor-verified-badge">✅ VERIFICADO</div>
+        <img src="https://file.vahalla.cc/d3b17e2a.png" alt="LALO">
+        <h3>Vendedor Oficial</h3>
+        <h3 style="color: var(--accent); font-size: 1.4rem;">LALO</h3>
+        <p>Ventas y asesoramiento personalizado para la configuración del inyector.</p>
+        <div class="vendor-rating">⭐⭐⭐⭐⭐ <span>(74 ventas)</span></div>
+        <a class="link whatsapp" href="https://wa.me/5215615520491" target="_blank">📱 Contactar WhatsApp</a>
+      </div>
+
+      <div class="card tilt-3d">
+        <div class="vendor-verified-badge">✅ VERIFICADO</div>
+        <img src="https://file.vahalla.cc/e6ebb025.jpg" alt="SEBAS">
+        <h3>Vendedor Oficial</h3>
+        <h3 style="color: var(--primary); font-size: 1.4rem;">SEBAS</h3>
+        <p>Distribuidor autorizado local con ofertas exclusivas por volumen.</p>
+        <div class="vendor-rating">⭐⭐⭐⭐⭐ <span>(56 ventas)</span></div>
+        <a class="link whatsapp" href="https://wa.me/50232509982" target="_blank">📱 Contactar WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!-- COMPRAR (TIENDA DE PRODUCTOS)                  -->
+  <!-- ============================================= -->
+  <section id="buy" class="section">
+    <h2>🛒 Tienda de Productos y Planes (COMPRAR)</h2>
+    <p style="color: var(--text-muted); margin-bottom: 30px;">Catálogo premium editable. Adquiere tus llaves de activación con tu saldo o PayPal de forma inmediata.</p>
+    <div class="grid" id="buy-products-grid">
+      <!-- Rellenado dinámicamente con JS (8 productos configurables) -->
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!-- DESCARGAS                                     -->
+  <!-- ============================================= -->
+  <section id="desc" class="section">
+    <h2>📦 Centro de Descargas Seguro (DESCARGAS)</h2>
+    <p style="color: var(--text-muted); margin-bottom: 25px;">Descarga directamente los archivos oficiales. Simulación de descarga integrada.</p>
+    <div class="grid">
+      <div class="card tilt-3d">
+        <h3 style="color: var(--secondary);">📦 Archivos de Juego</h3>
+        <a class="link" href="https://www.mediafire.com/file/lbkphj2r4083kt8/Free+Fire+-+Tela.xapk/file" target="_blank" onclick="simulateDownload('FF TELA')">FF TELA - GUATE XITER</a>
+        <a class="link" href="https://www.mediafire.com/file/5kwmcyexfuv8q2m/Free+Fire+-+V7.xapk/file" target="_blank" onclick="simulateDownload('FF NORMAL')">FF NORMAL - GUATE XITER</a>
+      </div>
+
+      <div class="card tilt-3d">
+        <h3 style="color: var(--primary);">📦 Aplicativos de Activación</h3>
+        <a class="link" href="https://www.mediafire.com/file/jv02gusw3tlakoj/GuateXiters__-_Bypass.exe/file" target="_blank" onclick="simulateDownload('EXE BYPASS')">EXE BYPASS (Inyector)</a>
+        <a class="link" href="https://www.mediafire.com/file/anpzlzpy0exrg48/Guate_Xiter.exe/file" target="_blank" onclick="simulateDownload('EXE PANEL')">EXE PANEL (Instalador)</a>
+        <a class="link" href="https://www.mediafire.com/file/2n1qkliw3e3q2w5/Instalar_Requisitos.rar/file" target="_blank" onclick="simulateDownload('REQUISITOS')">REQUERIMIENTOS DE SISTEMA</a>
+      </div>
+
+      <div class="card tilt-3d">
+        <h3 style="color: var(--accent);">📦 Herramientas y Emuladores</h3>
+        <a class="link" href="https://www.mediafire.com/file/0v0vd4onbdhjpp2/BSTCleaner_native.exe/file" target="_blank" onclick="simulateDownload('LIMPIAR EMULADOR')">LIMPIAR EMULADOR</a>
+        <a class="link" href="https://www.mediafire.com/file/lopw3stee0oasp6/BlueStacks_5.22.130_%252829%2529.exe/file" target="_blank" onclick="simulateDownload('BLUESTACKS v5')">EMULADOR RECOMENDADO 1</a>
+        <a class="link" href="https://www.mediafire.com/file/19fnc5dzogdqjih/BlueStacksMicroInstaller_5.22.75.6322_native.exe/file" target="_blank" onclick="simulateDownload('BLUESTACKS v5 MICRO')">EMULADOR RECOMENDADO 2</a>
+      </div>
+    </div>
+
+    <!-- Barra de progreso simulada para descargas -->
+    <div id="download-progress-container" class="card tilt-3d" style="display: none; max-width: 600px; margin: 30px auto 0 auto;">
+      <h3 id="downloading-file-name" style="font-size: 14px; margin-bottom: 10px;">Iniciando descarga...</h3>
+      <div style="background: rgba(0,0,0,0.4); width: 100%; height: 16px; border-radius: 8px; overflow: hidden; border: 1px solid var(--glass-border);">
+        <div id="download-progress-bar" style="background: linear-gradient(90deg, var(--primary), var(--secondary)); width: 0%; height: 100%; transition: width 0.1s ease; box-shadow: 0 0 10px var(--secondary);"></div>
+      </div>
+      <div style="display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted); margin-top: 5px;">
+        <span id="download-percent">0%</span>
+        <span>Descarga digital segura</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+      </div>
+
+      <p class="copy" style="margin-top: 40px;">
+        © xDavid - All Rights Reserved. GUATE XITER PRO Core Engine v3.2
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!-- LOGIN GATEWAY A PANTALLA COMPLETA             -->
+  <!-- ============================================= -->
+  <div id="login-gateway">
+    <div class="login-gateway-container">
+      <h1 class="gateway-title glitch-text" data-text="REVENDEDORES GUATE XITER">REVENDEDORES GUATE XITER</h1>
+      
+      <div class="gateway-tabs">
+        <button id="gateway-btn-entrar" class="gateway-tab-btn active" onclick="clickSound();switchGatewayTab('entrar')">🔑 ENTRAR</button>
+        <button id="gateway-btn-registrar" class="gateway-tab-btn" onclick="clickSound();switchGatewayTab('registrar')">📝 REGISTRARSE</button>
+        <button id="gateway-btn-adm" class="gateway-tab-btn" onclick="clickSound();switchGatewayTab('adm')">🛡️ ADM</button>
+      </div>
+      
+      <div class="gateway-card tilt-3d">
+        <!-- Formulario 1: ENTRAR -->
+        <div id="gateway-form-entrar" class="gateway-form-panel active">
+          <div class="logo-container">
+            <img class="logo-auth" src="https://file.vahalla.cc/66b93f29.png" alt="Logo">
+            <h3>Iniciar Sesión</h3>
+            <p>Acceso Revendedores</p>
+          </div>
+          
+          <form id="login-form" onsubmit="handleLogin(event)">
+            <div class="form-group">
+              <label for="login-username">Usuario</label>
+              <input type="text" id="login-username" class="input-glass" placeholder="Ej: xDavid" required>
+            </div>
+            <div class="form-group">
+              <label for="login-password">Contraseña</label>
+              <input type="password" id="login-password" class="input-glass" placeholder="••••••••" required>
+            </div>
+            <div class="remember-me-container">
+              <label class="remember-checkbox-label">
+                <input type="checkbox" id="login-remember"> Recordar credenciales
+              </label>
+            </div>
+            <div class="login-tip-box">
+              <span>⚡ Tip: Marca la casilla "Recordar credenciales" para guardar tus datos en este dispositivo y no tener que escribirlos la próxima vez.</span>
+            </div>
+            <button type="submit" class="btn" style="width: 100%; margin-top: 10px;">Acceder al Sistema</button>
+          </form>
+        </div>
+        
+        <!-- Formulario 2: REGISTRARSE -->
+        <div id="gateway-form-registrar" class="gateway-form-panel">
+          <div class="logo-container">
+            <img class="logo-auth" src="https://file.vahalla.cc/66b93f29.png" alt="Logo">
+            <h3>Registrarse</h3>
+            <p>Crea tu cuenta de revendedor</p>
+          </div>
+          
+          <form id="register-form" onsubmit="handleRegister(event)">
+            <div class="form-group">
+              <label for="reg-username">Nombre de Usuario</label>
+              <input type="text" id="reg-username" class="input-glass" placeholder="Ej: xDavid" required>
+            </div>
+            <div class="form-group">
+              <label for="reg-email">Correo Electrónico</label>
+              <input type="email" id="reg-email" class="input-glass" placeholder="correo@ejemplo.com" required>
+            </div>
+            <div class="form-group">
+              <label for="reg-password">Contraseña</label>
+              <input type="password" id="reg-password" class="input-glass" placeholder="Mínimo 6 caracteres" required>
+            </div>
+            <div class="form-group">
+              <label for="reg-logo">URL del Logotipo (Opcional)</label>
+              <input type="url" id="reg-logo" class="input-glass" placeholder="https://...">
+            </div>
+            <button type="submit" class="btn" style="width: 100%; margin-top: 5px;">Crear Cuenta</button>
+          </form>
+        </div>
+
+        <!-- Formulario 3: ADM -->
+        <div id="gateway-form-adm" class="gateway-form-panel">
+          <div class="logo-container">
+            <img class="logo-auth" src="https://file.vahalla.cc/66b93f29.png" alt="Logo" style="border-color: var(--primary); box-shadow: 0 0 20px var(--primary-glow);">
+            <h3 style="color: var(--primary); text-shadow: 0 0 10px var(--primary-glow);">ADM REVENDEDORES GUATE XITER</h3>
+            <p style="color: #39ff14; font-size:10px;">🔒 ACCESO RESTRINGIDO</p>
+          </div>
+          
+          <form id="admin-login-form" onsubmit="handleAdminLogin(event)">
+            <div class="form-group">
+              <label for="admin-username" style="color: var(--primary);">Usuario Administrador</label>
+              <input type="text" id="admin-username" class="input-glass" placeholder="Ej: revendedores" style="border-color: rgba(255, 0, 170, 0.3);" required>
+            </div>
+            <div class="form-group">
+              <label for="admin-password" style="color: var(--primary);">Contraseña Admin</label>
+              <input type="password" id="admin-password" class="input-glass" placeholder="••••••••" style="border-color: rgba(255, 0, 170, 0.3);" required>
+            </div>
+            <div class="remember-me-container">
+              <label class="remember-checkbox-label">
+                <input type="checkbox" id="admin-remember"> Recordar credenciales admin
+              </label>
+            </div>
+            <button type="submit" class="btn" style="width: 100%; margin-top: 10px; background: linear-gradient(135deg, var(--primary), var(--accent));">Iniciar Consola Admin</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================= -->
+  <!-- PERFIL / DASHBOARD                            -->
+  <!-- ============================================= -->
+  <section id="profile" class="section">
+    <h2>📌 INF - PAGINA WEB PARA REVENDEDORES</h2>
+    <p style="color: var(--text-muted); margin-bottom: 30px;">Panel de control y detalles de tu cuenta de revendedor.</p>
+    
+    <div class="dashboard-grid">
+      <!-- Tarjeta de Perfil de Usuario -->
+      <div class="card profile-card tilt-3d">
+        <div class="profile-avatar-container">
+          <img id="user-avatar" class="profile-avatar" src="https://file.vahalla.cc/66b93f29.png" alt="Avatar">
+          <span id="user-rank" class="rank-badge">VIP GOLD</span>
+        </div>
+        <div class="profile-name-label" style="font-family: var(--font-tech); font-size: 11px; color: var(--secondary); margin-top: 10px; text-transform: uppercase; letter-spacing: 1px;">REVENDEDOR ACTIVO</div>
+        <h3 id="user-name" style="font-size: 1.6rem; color: var(--text-main); margin-bottom: 5px;">Cargando...</h3>
+        <p id="user-email" class="email">david_gt@guatexiter.pro</p>
+        
+        <!-- SALDO -->
+        <div class="balance-display">
+          <span class="balance-label">💰 Saldo Disponible</span>
+          <span class="balance-amount" id="user-balance-display">$0.00</span>
+          <button class="btn" style="width:100%; margin-top:8px; font-size:12px; padding:10px;" onclick="clickSound();show('recharge')">➕ Recargar Saldo</button>
+        </div>
+
+        <div class="profile-stats-grid">
+          <div class="profile-stat-box">
+            <span>Licencia Bypass</span>
+            <strong id="license-status">ACTIVO</strong>
+          </div>
+          <div class="profile-stat-box">
+            <span>Días Restantes</span>
+            <strong id="license-days">1 días</strong>
+          </div>
+          <div class="profile-stat-box">
+            <span>HWID</span>
+            <strong id="hwid-status">Vinculado</strong>
+          </div>
+          <div class="profile-stat-box">
+            <span>Descargas</span>
+            <strong id="download-count">0</strong>
+          </div>
+        </div>
+        
+        <button class="btn secondary-btn" style="width: 100%;" onclick="handleLogout()">
+          Cerrar Sesión
+        </button>
+        <button id="admin-panel-btn" class="btn" style="width:100%; margin-top:8px; background: linear-gradient(135deg, #ff00aa, #8e2de2); display:none;" onclick="clickSound();showAdminPanel()">
+          🔧 Panel Admin
+        </button>
+      </div>
+
+      <!-- Dashboard de Acciones y Registros de la Consola -->
+      <div class="dashboard-actions">
+        <!-- Historial de Transacciones -->
+        <div class="card tilt-3d">
+          <h3 style="color: #39ff14;">💳 Historial de Transacciones</h3>
+          <div id="transaction-history" class="transaction-list">
+            <p style="color: var(--text-muted); font-size: 13px; text-align: center; padding: 20px;">No hay transacciones aún.</p>
+          </div>
+        </div>
+
+        <!-- Historial de Keys Adquiridas -->
+        <div class="card tilt-3d" style="border-color: rgba(0, 240, 255, 0.3); box-shadow: 0 0 18px rgba(0, 240, 255, 0.05);">
+          <h3 style="color: var(--secondary);">🔑 Historial de Keys Adquiridas</h3>
+          <div id="keys-history" class="keys-history-list" style="max-height: 250px; overflow-y: auto;">
+            <p style="color: var(--text-muted); font-size: 13px; text-align: center; padding: 20px;">No hay keys adquiridas aún.</p>
+          </div>
+        </div>
+
+        <!-- Generador de Licencia -->
+        <div class="card key-generator tilt-3d" style="border-color: var(--secondary-glow); box-shadow: 0 0 18px rgba(0, 240, 255, 0.05);">
+          <h3 style="color: var(--secondary);">🔑 Generador de Licencia</h3>
+          <p>Obtén tu clave de sesión única de acceso e inyección digital. Úsala en tu cliente de escritorio `.exe`.</p>
+          <button class="btn" onclick="generateLicenseKey()">Generar Nueva Clave</button>
+          
+          <div class="key-display">
+            <span id="generated-key">VINCULA_TU_CUENTA_PARA_GENERAR</span>
+            <button class="copy-btn" onclick="copyLicenseKey()">Copiar</button>
+          </div>
+        </div>
+
+        <!-- Consola de Eventos Virtuales -->
+        <div class="card tilt-3d">
+          <h3 style="color: var(--primary);">🖥 Consola del Servidor SaaS</h3>
+          <p>Registro de actividades en vivo de tu panel y vinculación de inyección digital.</p>
+          <div id="console-logs" class="console-box">
+            <!-- Rellenado por JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!-- RECARGAR SALDO                                -->
+  <!-- ============================================= -->
+  <section id="recharge" class="section">
+    <h2>💳 Recargar Saldo</h2>
+    <p style="color: var(--text-muted); margin-bottom: 30px;">Recarga tu saldo de forma segura usando PayPal y úsalo para comprar productos al instante.</p>
+
+    <!-- Saldo actual -->
+    <div class="balance-hero-card card tilt-3d" style="max-width: 500px; margin: 0 auto 30px auto; text-align: center;">
+      <div class="balance-icon">💰</div>
+      <div class="balance-hero-label">Tu Saldo Actual</div>
+      <div class="balance-hero-amount" id="recharge-balance-display">$0.00 USD</div>
+      <div id="recharge-login-hint" style="color: var(--text-muted); font-size: 13px; margin-top: 8px;">Inicia sesión para ver y recargar tu saldo</div>
+    </div>
+
+    <!-- Paquetes de Recarga -->
+    <h3 style="text-align: center; margin-bottom: 20px; color: var(--secondary);">Selecciona un Paquete de Recarga</h3>
+    <div class="recharge-grid">
+      <!-- Paquete 2 USD -->
+      <div class="recharge-card tilt-3d" onclick="selectRechargePackage(this, 2)" data-amount="2">
+        <div class="recharge-amount">$2</div>
+        <div class="recharge-label">USD</div>
+        <div class="recharge-bonus">Sin bonus</div>
+        <div class="recharge-select-btn">Seleccionar</div>
+      </div>
+      <!-- Paquete 5 USD -->
+      <div class="recharge-card tilt-3d" onclick="selectRechargePackage(this, 5)" data-amount="5">
+        <div class="recharge-amount">$5</div>
+        <div class="recharge-label">USD</div>
+        <div class="recharge-bonus">Sin bonus</div>
+        <div class="recharge-select-btn">Seleccionar</div>
+      </div>
+      <!-- Paquete 15 USD -->
+      <div class="recharge-card tilt-3d" onclick="selectRechargePackage(this, 15)" data-amount="15">
+        <div class="recharge-amount">$15</div>
+        <div class="recharge-label">USD</div>
+        <div class="recharge-bonus" style="color: #39ff14;">+$1.50 bonus</div>
+        <div class="recharge-select-btn">Seleccionar</div>
+      </div>
+      <!-- Paquete 30 USD -->
+      <div class="recharge-card tilt-3d featured-recharge" onclick="selectRechargePackage(this, 30)" data-amount="30">
+        <div class="recharge-popular-badge">🔥 POPULAR</div>
+        <div class="recharge-amount">$30</div>
+        <div class="recharge-label">USD</div>
+        <div class="recharge-bonus" style="color: #39ff14;">+$3.50 bonus</div>
+        <div class="recharge-select-btn">Seleccionar</div>
+      </div>
+      <!-- Paquete 50 USD -->
+      <div class="recharge-card tilt-3d" onclick="selectRechargePackage(this, 50)" data-amount="50">
+        <div class="recharge-amount">$50</div>
+        <div class="recharge-label">USD</div>
+        <div class="recharge-bonus" style="color: #39ff14;">+$7.00 bonus</div>
+        <div class="recharge-select-btn">Seleccionar</div>
+      </div>
+      <!-- Paquete 90 USD -->
+      <div class="recharge-card tilt-3d" onclick="selectRechargePackage(this, 90)" data-amount="90">
+        <div class="recharge-amount">$90</div>
+        <div class="recharge-label">USD</div>
+        <div class="recharge-bonus" style="color: #39ff14;">+$15.00 bonus</div>
+        <div class="recharge-select-btn">Seleccionar</div>
+      </div>
+    </div>
+
+    <!-- PayPal Buttons para recarga -->
+    <div class="paypal-recharge-section card tilt-3d" style="max-width: 550px; margin: 30px auto 0 auto;">
+      <h3 style="color: var(--primary); margin-bottom: 5px;">🅿 Pagar con PayPal</h3>
+      <p id="paypal-selected-amount-text" style="color: var(--text-muted); font-size: 13px; margin-bottom: 15px;">Selecciona un paquete arriba para continuar.</p>
+      <div id="paypal-recharge-buttons" style="min-height: 55px;"></div>
+      <p style="font-size: 11px; color: var(--text-muted); margin-top: 12px; text-align: center;">🔒 Pago procesado de forma 100% segura por PayPal Inc.</p>
+    </div>
+
+    <!-- Información -->
+    <div class="card tilt-3d" style="max-width: 550px; margin: 20px auto 0 auto;">
+      <h3 style="color: var(--secondary); margin-bottom: 15px;">ℹ️ ¿Cómo funciona?</h3>
+      <div class="how-it-works">
+        <div class="how-step">
+          <div class="how-step-num">1</div>
+          <div class="how-step-text">Selecciona el paquete de saldo que deseas recargar.</div>
+        </div>
+        <div class="how-step">
+          <div class="how-step-num">2</div>
+          <div class="how-step-text">Haz clic en el botón de PayPal y completa el pago de forma segura.</div>
+        </div>
+        <div class="how-step">
+          <div class="how-step-num">3</div>
+          <div class="how-step-text">Tu saldo se actualizará automáticamente en tu perfil al instante.</div>
+        </div>
+        <div class="how-step">
+          <div class="how-step-num">4</div>
+          <div class="how-step-text">¡Usa tu saldo para comprar productos sin salir de la plataforma!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!-- WIDGET FLOTANTE DE REPRODUCTOR DE MÚSICA 3D   -->
+  <!-- ============================================= -->
+  <div class="music-player-widget tilt-3d" id="music-widget">
+    <div class="cd-disc" id="music-cd">
+      <div class="cd-center"></div>
+    </div>
+    <div class="music-info">
+      <span class="music-title">EMPILADAZO feat TYPEGE Official Audio Video Oficial</span>
+      <span class="music-artist">EMPILADAZO feat TYPEGE Official Audio Videoo</span>
+    </div>
+    <div class="music-controls">
+      <button class="music-btn" onclick="togglePlayMusic()" id="music-play-btn">▶</button>
+      <div class="volume-slider-container">
+        <span>🔊</span>
+        <input type="range" class="volume-slider" id="music-volume" min="0" max="1" step="0.05" value="0.5">
+      </div>
+    </div>
+  </div>
+
+  <!-- WIDGET FLOTANTE DE VISITANTES CYBERPUNK 3D -->
+  <div class="visitor-counter-widget tilt-3d" id="visitor-widget">
+    <div class="visitor-icon">
+      <span class="eye-glow">👁</span>
+    </div>
+    <div class="visitor-info">
+      <div class="visitor-stat">
+        <span class="stat-value" id="active-users-count">1</span>
+        <span class="stat-label">En Vivo</span>
+      </div>
+      <div class="visitor-divider"></div>
+      <div class="visitor-stat">
+        <span class="stat-value" id="total-views-count">37</span>
+        <span class="stat-label">Vistas</span>
+      </div>
+    </div>
+    <div class="visitor-status" id="visitor-db-status">Simulado</div>
+  </div>
+
+  <!-- AUDIO ELEMENT -->
+  <audio id="bgmusic" loop>
+    <source src="EMPILADAZO feat TYPEGE.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- SDKs de Firebase Compatibles -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
